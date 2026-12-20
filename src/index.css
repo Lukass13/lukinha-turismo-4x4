@@ -1,0 +1,129 @@
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/manrope/wght.css';
+@import 'tailwindcss';
+
+/*
+ * Identidade visual Lukinha Turismo 4x4
+ *  - Petróleo profundo (ink): confiança, sofisticação
+ *  - Lagoa (lagoon): as lagoas de água cristalina de Jeri
+ *  - Areia (sand): as dunas, base clara e acolhedora
+ *  - Sol (sun): o pôr do sol na Duna — chamadas para ação
+ */
+@theme {
+  --font-display: 'Fraunces Variable', 'Georgia', serif;
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-ink-950: #061a1c;
+  --color-ink-900: #0b2a2c;
+  --color-ink-800: #12393b;
+  --color-ink-700: #1b4b4d;
+
+  --color-lagoon-50: #e9f8f6;
+  --color-lagoon-100: #cbeeea;
+  --color-lagoon-300: #7fd6cc;
+  --color-lagoon-500: #17a497;
+  --color-lagoon-600: #0f857a;
+  --color-lagoon-700: #0d6b63;
+
+  --color-sand-50: #fbf8f2;
+  --color-sand-100: #f5eee1;
+  --color-sand-200: #ebdfc8;
+  --color-sand-300: #dccaa6;
+  --color-sand-600: #8f7a55;
+
+  --color-sun-300: #fad58a;
+  --color-sun-400: #f5c060;
+  --color-sun-500: #eaa83a;
+  --color-sun-600: #c98a1f;
+
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1da851;
+
+  --shadow-soft: 0 10px 30px -12px rgb(6 26 28 / 0.25);
+  --shadow-card: 0 1px 2px rgb(6 26 28 / 0.06), 0 12px 32px -16px rgb(6 26 28 / 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-sand-50 font-sans text-ink-900 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sun-500;
+  }
+  ::selection {
+    @apply bg-sun-300 text-ink-900;
+  }
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-lagoon-600 uppercase;
+}
+
+/* Entrada suave dos elementos ao rolar (sem JavaScript). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .wa-pulse::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
+    animation: wa-pulse 2.4s ease-out infinite;
+  }
+  @keyframes wa-pulse {
+    to {
+      box-shadow: 0 0 0 18px rgb(37 211 102 / 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Textura sutil de areia nas seções claras. */
+.grain {
+  background-image: radial-gradient(rgb(143 122 85 / 0.07) 1px, transparent 1px);
+  background-size: 14px 14px;
+}

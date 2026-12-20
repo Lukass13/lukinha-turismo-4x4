@@ -1,0 +1,40 @@
+# Dependências
+node_modules
+
+# Builds (gerados pelo `npm run build` / Vercel)
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Variáveis de ambiente e credenciais (o .env.example É versionado)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+service-account*.json
+.npmrc
+
+# Ferramentas locais / editores
+.vercel
+.claude/
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Logs e temporários
+*.log
+npm-debug.log*
+*.tmp
+*.temp
+.cache
+coverage
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
