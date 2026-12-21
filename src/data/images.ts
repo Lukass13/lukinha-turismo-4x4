@@ -13,14 +13,26 @@
  *  Imagens do Unsplash recebem tamanhos responsivos automaticamente.
  */
 
-export type SiteImage = { src: string; alt: string }
+export type SiteImage = {
+  src: string
+  alt: string
+  /** srcset para fotos locais (ex.: '/images/foto-640.webp 640w, ...'). */
+  srcSet?: string
+  /** Versão 1200x630 para compartilhamento (Open Graph). */
+  og?: string
+  /** Enquadramento (CSS object-position), ex.: 'center 70%'. */
+  position?: string
+}
 
 const u = (id: string) => `https://images.unsplash.com/photo-${id}`
 
 export const IMAGES = {
   hero: {
-    src: u('1771062474807-e0bccd9d8486'),
-    alt: 'Veículo 4x4 descendo uma grande duna de areia no litoral nordestino',
+    src: '/images/hero-sw4-1500.webp',
+    srcSet: '/images/hero-sw4-640.webp 640w, /images/hero-sw4-960.webp 960w, /images/hero-sw4-1500.webp 1500w',
+    og: '/images/hero-sw4-og.jpg',
+    position: 'center 62%',
+    alt: 'Toyota SW4 branca em trilha de areia entre a vegetação, com dunas ao fundo, no litoral do Ceará',
   },
   sunsetJeri: {
     src: u('1550574364-d19c7a455f91'),

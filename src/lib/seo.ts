@@ -2,7 +2,7 @@
 import { GENERAL_FAQ } from '../data/content'
 import { IMAGES } from '../data/images'
 import { CATEGORY_PATH, SERVICES, findService, servicePath, type Service } from '../data/services'
-import { imageUrl } from './image'
+import { imageUrl, ogImage } from './image'
 
 export type SeoData = {
   title: string
@@ -11,6 +11,7 @@ export type SeoData = {
   image: string
   noindex?: boolean
   preloadImage?: string
+  preloadSrcSet?: string
   jsonLd: Record<string, unknown>[]
 }
 
@@ -36,7 +37,7 @@ function businessLd(): Record<string, unknown> {
     name: SITE.name,
     url: abs('/'),
     logo: abs('/images/logo.png'),
-    image: imageUrl(IMAGES.hero.src, 1200, 630),
+    image: ogImage(IMAGES.hero),
     description:
       'Transfers e passeios em veículos 4x4 e buggy em Jericoacoara, Fortaleza e na Rota das Emoções.',
     areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
@@ -113,8 +114,9 @@ export function getSeo(pathname: string): SeoData {
       description:
         'Transfers e passeios em Jericoacoara com Hilux, SW4 e buggy. Fortaleza, Aeroporto JJD, Barreirinhas, Parnaíba, Barra Grande e Rota das Emoções. Orçamento rápido no WhatsApp.',
       path,
-      image: imageUrl(IMAGES.hero.src, 1200, 630),
+      image: ogImage(IMAGES.hero),
       preloadImage: IMAGES.hero.src,
+      preloadSrcSet: IMAGES.hero.srcSet,
       jsonLd: [
         business,
         {
@@ -177,7 +179,7 @@ export function getSeo(pathname: string): SeoData {
       title: withBrand('Política de Privacidade'),
       description: `Como a ${SITE.name} trata os dados pessoais e cookies dos visitantes do site, conforme a LGPD.`,
       path,
-      image: imageUrl(IMAGES.hero.src, 1200, 630),
+      image: ogImage(IMAGES.hero),
       jsonLd: [business],
     }
   }
@@ -186,7 +188,7 @@ export function getSeo(pathname: string): SeoData {
     title: withBrand('Página não encontrada'),
     description: 'A página que você procura não existe ou mudou de endereço.',
     path,
-    image: imageUrl(IMAGES.hero.src, 1200, 630),
+    image: ogImage(IMAGES.hero),
     noindex: true,
     jsonLd: [],
   }
@@ -217,7 +219,11 @@ export function seoToHtml(seo: SeoData): string {
     `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
   ]
-  if (seo.preloadImage?.startsWith('https://images.unsplash.com/')) {
+  if (seo.preloadSrcSet) {
+    tags.push(
+      `<link rel="preload" as="image" fetchpriority="high" imagesrcset="${esc(seo.preloadSrcSet)}" imagesizes="100vw" />`,
+    )
+  } else if (seo.preloadImage?.startsWith('https://images.unsplash.com/')) {
     const set = [480, 768, 1080, 1440, 1920].map((w) => `${imageUrl(seo.preloadImage!, w)} ${w}w`).join(', ')
     tags.push(
       `<link rel="preload" as="image" fetchpriority="high" imagesrcset="${esc(set)}" imagesizes="100vw" />`,

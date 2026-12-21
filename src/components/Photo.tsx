@@ -1,5 +1,5 @@
-import { IMAGES, type ImageKey } from '../data/images'
-import { imageSrcSet, imageUrl } from '../lib/image'
+import { IMAGES, type ImageKey, type SiteImage } from '../data/images'
+import { imageUrl, srcSetOf } from '../lib/image'
 
 type Props = {
   image: ImageKey
@@ -21,11 +21,11 @@ export function Photo({
   height = 800,
   decorative = false,
 }: Props) {
-  const img = IMAGES[image]
+  const img: SiteImage = IMAGES[image]
   return (
     <img
       src={imageUrl(img.src, 1080)}
-      srcSet={imageSrcSet(img.src)}
+      srcSet={srcSetOf(img)}
       sizes={sizes}
       alt={decorative ? '' : img.alt}
       width={width}
@@ -33,6 +33,7 @@ export function Photo({
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}
       decoding={priority ? 'sync' : 'async'}
+      style={img.position ? { objectPosition: img.position } : undefined}
       className={`object-cover ${className}`}
     />
   )
