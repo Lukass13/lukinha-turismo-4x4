@@ -13,8 +13,9 @@ import { ServiceDetail } from './pages/ServiceDetail'
 import { ServiceList } from './pages/ServiceList'
 
 function Layout() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
   const firstRender = useRef(true)
+  const prevPathname = useRef(pathname)
 
   // SEO a cada troca de página + page_view virtual para o GTM (navegação interna).
   useEffect(() => {
@@ -24,19 +25,26 @@ function Layout() {
     }
   }, [pathname])
 
-  // Rolagem: âncora (#transfers) ou topo da página ao trocar de rota.
+  // Rolagem: âncora (#transfers) ou topo da página.
+  // Depende de `key` (muda a cada clique, mesmo para a URL atual): assim "Início" na própria
+  // página inicial volta ao topo e um link de seção funciona de novo após rolar a página.
   useEffect(() => {
     const isFirst = firstRender.current
-    firstRender.current = false
-    if (hash) {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
-      if (el) {
-        requestAnimationFrame(() => el.scrollIntoView({ behavior: isFirst ? 'auto' : 'smooth', block: 'start' }))
-        return
-      }
-    }
-    if (!isFirst) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-  }, [pathname, hash])
+    const samePage = prevPathname.current === pathname
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const smooth: ScrollBehavior = reduceMotion ? 'auto' : 'smooth'
+    prevPathname.current = pathname
+    // Espera o menu mobile fechar e liberar a rolagem (body overflow) antes de rolar.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        firstRender.current = false
+        const el = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+        if (el) el.scrollIntoView({ behavior: isFirst ? 'auto' : smooth, block: 'start' })
+        else if (!isFirst) window.scrollTo({ top: 0, left: 0, behavior: samePage ? smooth : 'instant' })
+      })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [pathname, hash, key])
 
   return (
     <>

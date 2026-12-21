@@ -13,8 +13,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
 
-  // Fecha o menu ao navegar.
-  useEffect(() => setOpen(false), [location.pathname, location.hash])
+  // Fecha o menu ao navegar (inclusive ao clicar de novo no link da página/seção atual).
+  useEffect(() => setOpen(false), [location.key])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -81,7 +81,7 @@ export function Header() {
                       ))}
                       <li className="mt-1 border-t border-ink-900/8 pt-1">
                         <Link
-                          to={item.to}
+                          to={item.page}
                           className="block rounded-xl px-4 py-2.5 text-sm font-bold text-lagoon-600 hover:bg-lagoon-50"
                         >
                           Ver todos os {item.label.toLowerCase()} →
@@ -143,7 +143,7 @@ export function Header() {
                         </li>
                       ))}
                       <li>
-                        <Link to={item.to} className="block px-3 py-2.5 font-bold text-sun-400">
+                        <Link to={item.page} className="block px-3 py-2.5 font-bold text-sun-400">
                           Ver todos →
                         </Link>
                       </li>

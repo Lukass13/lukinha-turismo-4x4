@@ -51,8 +51,9 @@ export const SITE = {
 
 export const NAV = [
   { label: 'Início', to: '/' },
-  { label: 'Transfers', to: '/transfers', menu: 'transfer' as const },
-  { label: 'Passeios', to: '/passeios', menu: 'passeio' as const },
+  // `to` leva à seção da página inicial; `page` é a página com a lista completa.
+  { label: 'Transfers', to: '/#transfers', page: '/transfers', menu: 'transfer' as const },
+  { label: 'Passeios', to: '/#passeios', page: '/passeios', menu: 'passeio' as const },
   { label: 'Sobre', to: '/#sobre' },
   { label: 'Dúvidas', to: '/#faq' },
   { label: 'Contato', to: '/#contato' },
