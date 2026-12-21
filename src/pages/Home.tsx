@@ -29,7 +29,7 @@ export function Home() {
 
 function Hero() {
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-end overflow-hidden bg-ink-900">
+    <section className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col justify-end overflow-hidden bg-ink-900">
       <Photo
         image="hero"
         priority

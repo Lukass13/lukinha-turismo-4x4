@@ -47,9 +47,9 @@ export function Header() {
       >
         Pular para o conteúdo
       </a>
-      <div className="container-x flex h-[4.5rem] items-center justify-between gap-6">
+      <div className="container-x flex h-20 items-center justify-between gap-6">
         <Link to="/" aria-label="Lukinha Turismo 4x4 — página inicial" className="shrink-0">
-          <Logo />
+          <Logo priority sizes="112px" className="h-[4.25rem] w-auto lg:h-[4.5rem]" />
         </Link>
 
         {/* Navegação desktop */}
@@ -119,7 +119,7 @@ export function Header() {
       <div
         id="menu-mobile"
         hidden={!open}
-        className="fixed inset-x-0 top-[4.5rem] bottom-0 z-50 overflow-y-auto overscroll-contain bg-ink-900 lg:hidden"
+        className="fixed inset-x-0 top-20 bottom-0 z-50 overflow-y-auto overscroll-contain bg-ink-900 lg:hidden"
       >
         <nav aria-label="Menu mobile" className="container-x flex min-h-full flex-col py-6">
           <ul className="divide-y divide-white/8">

@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+﻿import { Link } from 'react-router'
 import { Mail, MapPin } from 'lucide-react'
 import { SITE } from '../config/site'
 import { PASSEIOS, TRANSFERS, servicePath } from '../data/services'
@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="bg-ink-950 text-sand-200">
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
         <div>
-          <Logo />
+          <Logo sizes="192px" className="h-28 w-auto" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-sand-200/75">
             Transfers e passeios em 4x4 e buggy por Jericoacoara, Fortaleza e toda a Rota das Emoções.
           </p>

@@ -35,7 +35,7 @@ function businessLd(): Record<string, unknown> {
     '@id': businessId,
     name: SITE.name,
     url: abs('/'),
-    logo: abs('/favicon.svg'),
+    logo: abs('/images/logo.png'),
     image: imageUrl(IMAGES.hero.src, 1200, 630),
     description:
       'Transfers e passeios em veículos 4x4 e buggy em Jericoacoara, Fortaleza e na Rota das Emoções.',
