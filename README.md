@@ -16,7 +16,7 @@ npm run preview    # serve o build em http://localhost:4173
 
 | O quê | Onde |
 |---|---|
-| **Número do WhatsApp** (obrigatório) | Variável `VITE_WHATSAPP_NUMBER` (ex.: `5588900000000`) ou `whatsappNumber` em `src/config/site.ts` |
+| Número do WhatsApp — **já configurado: +55 88 99605-4823** | `whatsappNumber` em `src/config/site.ts` (único lugar a alterar; opcionalmente `VITE_WHATSAPP_NUMBER`) |
 | Domínio do site | `VITE_SITE_URL` (canonical, sitemap, Open Graph) |
 | Google Tag Manager | `VITE_GTM_ID` (ex.: `GTM-ABC1234`) |
 | Instagram, e-mail, endereço, CNPJ | `src/config/site.ts` (campos vazios não aparecem) |

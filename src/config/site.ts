@@ -16,13 +16,12 @@ export const SITE = {
   url: (env.VITE_SITE_URL || 'https://www.lukinhaturismo4x4.com.br').replace(/\/$/, ''),
 
   /**
-   * NÚMERO DO WHATSAPP — somente dígitos, com DDI 55 + DDD.
-   * Exemplo de formato: '5588900000000'
-   * Também pode ser definido por VITE_WHATSAPP_NUMBER.
-   * Enquanto estiver vazio, os botões abrem o WhatsApp com a mensagem
-   * pronta para o visitante escolher o contato (sem número de destino).
+   * NÚMERO OFICIAL DO WHATSAPP — +55 88 99605-4823
+   * Somente dígitos, com DDI 55 + DDD. É o ÚNICO lugar a alterar:
+   * todos os botões, links, o formulário e o botão flutuante usam este valor.
+   * (Opcionalmente pode ser sobrescrito pela variável VITE_WHATSAPP_NUMBER.)
    */
-  whatsappNumber: (env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, ''),
+  whatsappNumber: (env.VITE_WHATSAPP_NUMBER || '5588996054823').replace(/\D/g, ''),
 
   /** Mensagem padrão (botões gerais do site). */
   whatsappDefaultMessage:

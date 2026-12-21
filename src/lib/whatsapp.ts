@@ -36,7 +36,7 @@ export function quoteMessage(d: QuoteData): string {
   return lines.join('\n')
 }
 
-/** Formata o número para exibição: (88) 90000-0000 */
+/** Formata o número para exibição: 5588996054823 → (88) 99605-4823 */
 export function formatPhone(digits: string): string {
   const d = digits.replace(/^55/, '')
   if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
